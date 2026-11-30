@@ -1,0 +1,45 @@
+x-arcane:
+  icon: https://raw.githubusercontent.com/NikKurkov/sitewatcher/main/assets/brand/icon-light.svg
+  urls:
+    - https://github.com/NikKurkov/sitewatcher
+
+x-sitewatcher: &sitewatcher
+  image: ghcr.io/nikkurkov/sitewatcher:sha-e2bae0f9da05bd91d695c6a6b8fb5241c37a5fc5
+  environment: &database
+    DATABASE_PATH: /data/sitewatcher.db
+  volumes:
+    - data:/data
+
+services:
+  sitewatcher:
+    <<: *sitewatcher
+    restart: unless-stopped
+    labels:
+      com.getarcaneapp.arcane.icon: https://raw.githubusercontent.com/NikKurkov/sitewatcher/main/assets/brand/icon-light.svg
+    command: [sitewatcher, web]
+    environment:
+      <<: *database
+      SITEWATCHER_WEB_BIND: 0.0.0.0
+    ports:
+      - "${BIND_ADDRESS:-127.0.0.1}:${PORT:-8080}:8080"
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - 'import urllib.request; urllib.request.urlopen("http://127.0.0.1:8080/healthz", timeout=3)'
+      interval: 15s
+      timeout: 5s
+      start_period: 10s
+  worker:
+    <<: *sitewatcher
+    restart: unless-stopped
+    labels:
+      com.getarcaneapp.arcane.icon: https://raw.githubusercontent.com/NikKurkov/sitewatcher/main/assets/brand/icon-light.svg
+    command: [sitewatcher, worker]
+    depends_on:
+      sitewatcher:
+        condition: service_healthy
+
+volumes:
+  data:

@@ -31,6 +31,7 @@ export const PINNED_IMAGES: ImageException[] = [
     reason: "`latest` still points at v1; moving a v2 install to it downgrades the database",
   },
   { pattern: "ghcr.io/recyclarr/recyclarr", reason: "upstream does not publish a `latest` tag" },
+  { pattern: "ghcr.io/nikkurkov/sitewatcher", reason: "upstream publishes only commit SHA tags" },
 ];
 
 const DOCKER_HUB_PREFIX =
