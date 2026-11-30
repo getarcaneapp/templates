@@ -1,0 +1,7 @@
+{
+  "name": "SiteWatcher",
+  "description": "Self-hosted website monitoring with TLS and domain expiry alerts and public status pages.",
+  "author": "NikKurkov",
+  "icon_url": "https://raw.githubusercontent.com/NikKurkov/sitewatcher/main/assets/brand/icon-light.svg",
+  "tags": ["monitoring"]
+}
