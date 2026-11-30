@@ -4,7 +4,7 @@
   "description": "Community Docker Compose Templates for Arcane",
   "author": "getarcaneapp",
   "url": "https://github.com/getarcaneapp/templates",
-  "version": "1.36.0",
+  "version": "1.37.0",
   "templates": [
     {
       "id": "actual",
@@ -1409,6 +1409,19 @@
       "icon_url": "https://cdn.jsdelivr.net/gh/selfhst/icons@main/svg/sftpgo.svg",
       "content_hash": "a1975817a155d941edfaf5c3019361207822cb883b5adbb182a6f8301a639921",
       "tags": ["files"]
+    },
+    {
+      "id": "sitewatcher",
+      "name": "SiteWatcher",
+      "description": "Self-hosted website monitoring with TLS and domain expiry alerts and public status pages.",
+      "version": "1.0.0",
+      "author": "NikKurkov",
+      "compose_url": "https://registry.getarcane.app/templates/sitewatcher/compose.yaml",
+      "env_url": "https://registry.getarcane.app/templates/sitewatcher/.env.example",
+      "documentation_url": "https://github.com/getarcaneapp/templates/tree/main/templates/sitewatcher",
+      "icon_url": "https://raw.githubusercontent.com/NikKurkov/sitewatcher/main/assets/brand/icon-light.svg",
+      "content_hash": "5c0d58640e2eb769c2c0237c18ba4e77134fd8103852dbf03a1680b016b8e974",
+      "tags": ["monitoring"]
     },
     {
       "id": "solidping",
