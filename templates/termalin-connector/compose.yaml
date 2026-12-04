@@ -1,0 +1,43 @@
+x-arcane:
+  icon: https://termal.in/icon-512.png
+  urls:
+    - https://termal.in/connector-docker/
+    - https://termal.in/account
+
+services:
+  termalin-connector:
+    image: termalin/termalin-connector:latest
+    restart: unless-stopped
+    # No ports: the Connector listens on nothing, it only dials out.
+    # Inside the container 127.0.0.1 is the container itself. This name is the
+    # machine the container runs on, for its SSH server and its apps.
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    environment:
+      TERMALIN_TOKEN: ${TERMALIN_TOKEN}
+      TERMALIN_TARGET: ${TERMALIN_TARGET}
+      TERMALIN_USER: ${TERMALIN_USER}
+      TERMALIN_NAME: ${TERMALIN_NAME}
+    volumes:
+      - ${BASE_PATH:?Set BASE_PATH}/data:/data # The Connector's enrolment
+    depends_on:
+      termalin-connector-init:
+        condition: service_completed_successfully
+    labels:
+      com.getarcaneapp.arcane.icon: https://termal.in/icon-512.png
+
+  # The Connector runs as uid 10001, but Docker creates the data folder as
+  # root. This one-shot container hands the folder over and exits.
+  termalin-connector-init:
+    image: busybox:latest
+    restart: "no"
+    network_mode: none
+    command: ["chown", "-R", "10001:10001", "/data"]
+    volumes:
+      - ${BASE_PATH:?Set BASE_PATH}/data:/data
+    labels:
+      com.getarcaneapp.arcane.icon: https://termal.in/icon-512.png
