@@ -1,0 +1,7 @@
+{
+  "name": "Termalin Connector",
+  "description": "Outbound-only agent of Termalin, an SSH client. It reaches this machine and the servers, internal sites and desktops on its network, with no inbound port open.",
+  "author": "Termalin",
+  "icon_url": "https://termal.in/icon-512.png",
+  "tags": ["networking"]
+}
