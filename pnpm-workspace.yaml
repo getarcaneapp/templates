@@ -14,8 +14,8 @@ allowBuilds:
 catalog:
   vite: npm:@voidzero-dev/vite-plus-core@8.3.8001
   vite-plus: 1.8.0
-  ws: ">=8.23.0"
-  undici: ">=8.13.1"
+  ws: ">=8.23.1"
+  undici: ">=8.14.0"
   typescript: ">=7.0.2"
 
 overrides:
