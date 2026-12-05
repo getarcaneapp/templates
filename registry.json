@@ -4,7 +4,7 @@
   "description": "Community Docker Compose Templates for Arcane",
   "author": "getarcaneapp",
   "url": "https://github.com/getarcaneapp/templates",
-  "version": "1.37.0",
+  "version": "1.38.0",
   "templates": [
     {
       "id": "actual",
@@ -1552,6 +1552,19 @@
       "icon_url": "https://cdn.jsdelivr.net/gh/selfhst/icons@main/png/tdarr.png",
       "content_hash": "6437d764f97abd4c7f28a113ac3262a8c995b6d07fff214f9c045c355a3eb5b1",
       "tags": ["media", "automation"]
+    },
+    {
+      "id": "termalin-connector",
+      "name": "Termalin Connector",
+      "description": "Outbound-only agent of Termalin, an SSH client. It reaches this machine and the servers, internal sites and desktops on its network, with no inbound port open.",
+      "version": "1.0.0",
+      "author": "Termalin",
+      "compose_url": "https://registry.getarcane.app/templates/termalin-connector/compose.yaml",
+      "env_url": "https://registry.getarcane.app/templates/termalin-connector/.env.example",
+      "documentation_url": "https://github.com/getarcaneapp/templates/tree/main/templates/termalin-connector",
+      "icon_url": "https://termal.in/icon-512.png",
+      "content_hash": "07671c1e32c4cf3f2ee22508095d1bd66f074f6dc932ab23304f9bd194460dff",
+      "tags": ["networking"]
     },
     {
       "id": "transmission",
