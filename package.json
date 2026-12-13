@@ -7,7 +7,7 @@
     "format": "vp fmt . --write",
     "format:check": "vp fmt . --check",
     "lint": "vp run type-check && vp run generate && vp run format:check && vp run validate",
-    "type-check": "tsc --noEmit && pnpm --filter @arcane-templates/site check",
+    "type-check": "tsrs --noEmit && pnpm --filter @arcane-templates/site check",
     "test": "vp test",
     "validate": "vpx scripts/lint-templates.ts",
     "generate": "vpx scripts/build-registry.ts",
@@ -23,18 +23,17 @@
     "new": "vpx scripts/new-template.ts"
   },
   "devDependencies": {
-    "@types/node": "^26.6.11",
+    "@types/node": "^26.6.12",
     "ajv": "^8.20.0",
     "ajv-formats": "^3.0.1",
-    "tsx": "^4.23.15",
-    "typescript": "7.0.2",
+    "tsrs": "catalog:",
     "vite": "catalog:",
     "vite-plus": "catalog:",
-    "wrangler": "^4.172.1",
+    "wrangler": "^4.173.1",
     "yaml": "^2.9.1"
   },
   "engines": {
     "node": ">=26"
   },
-  "packageManager": "pnpm@12.29.0+sha512.deae9ae2928a517c74b622f46829a861265c024d8a26f0900d551a894f026951b8c3a8bfa09cccda152d354adae29fdea33667f67ad6b19c079450a5239a2871"
+  "packageManager": "pnpm@13.0.0-alpha.0+sha512.9c5a6d2f046cbfd48b7304f16a6c1c436cbf895d6eace52491c0e7e51330d132b8a25a9a466d688f6f068719a6be9a444adcea33b8a5ad746bf307abf6fb5b1b"
 }

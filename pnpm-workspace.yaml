@@ -3,6 +3,9 @@ packages:
 
 autoDedupe: true
 
+# Let Oxfmt resolve svelte/compiler from the workspace.
+virtualStoreType: project
+
 update:
   githubActions: true
 
@@ -16,7 +19,7 @@ catalog:
   vite-plus: 1.10.0
   ws: ">=8.23.0"
   undici: ">=8.14.1"
-  typescript: ">=7.0.2"
+  tsrs: 7.1.0-rc.3
 
 overrides:
   "fast-uri": ">=3.1.5"
