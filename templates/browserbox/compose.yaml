@@ -1,0 +1,63 @@
+x-arcane:
+  icon: https://raw.githubusercontent.com/BrowserBox/portainer-templates/main/browserbox.png
+  urls:
+    - https://browserbox.io/docs
+
+services:
+  certs:
+    image: ghcr.io/browserbox/browserbox:21.1.5@sha256:1f6043a91ba457a3c8ba5974dc957beaddedcf59a0e3fed8c6f9967a6b4017dd
+    restart: "no"
+    network_mode: none
+    entrypoint:
+      - /bin/sh
+      - -c
+      - |
+        set -e
+        if [ -s /certs/fullchain.pem ] && [ -s /certs/privkey.pem ]; then echo "certificate exists, keeping it"; exit 0; fi
+        case `printenv BBX_HOSTNAME` in
+          *[!0-9.]*) printf 'DNS:%s' `printenv BBX_HOSTNAME` > /tmp/san ;;
+          *) printf 'IP:%s' `printenv BBX_HOSTNAME` > /tmp/san ;;
+        esac
+        umask 077
+        openssl req -x509 -newkey rsa:2048 -nodes -days 3650 -subj "/CN=`printenv BBX_HOSTNAME`" -addext "subjectAltName=`cat /tmp/san`" -keyout /certs/privkey.pem -out /certs/fullchain.pem
+        chmod 600 /certs/privkey.pem
+        chmod 644 /certs/fullchain.pem
+    environment:
+      BBX_HOSTNAME: ${BBX_HOSTNAME:-localhost}
+    labels:
+      com.getarcaneapp.arcane.icon: https://raw.githubusercontent.com/BrowserBox/portainer-templates/main/browserbox.png
+    volumes:
+      - certs:/certs
+
+  browserbox:
+    image: ghcr.io/browserbox/browserbox:21.1.5@sha256:1f6043a91ba457a3c8ba5974dc957beaddedcf59a0e3fed8c6f9967a6b4017dd
+    restart: unless-stopped
+    depends_on:
+      certs:
+        condition: service_completed_successfully
+    shm_size: 1gb
+    cap_add:
+      - SYS_NICE
+    security_opt:
+      # chrome-seccomp.json sits next to this file; see README.md for the one step that puts it there.
+      - seccomp=./chrome-seccomp.json
+    stop_grace_period: 5m
+    ports:
+      - "${BIND_ADDRESS:-127.0.0.1}:8886:8886"
+      - "${BIND_ADDRESS:-127.0.0.1}:8887:8887"
+      - "${BIND_ADDRESS:-127.0.0.1}:8888:8888"
+      - "${BIND_ADDRESS:-127.0.0.1}:8889:8889"
+    environment:
+      LICENSE_KEY: ${LICENSE_KEY:-}
+      BBX_HOSTNAME: ${BBX_HOSTNAME:-localhost}
+      BBX_TLS_MODE: provided
+      BBX_TEST_AGREEMENT: "true"
+    labels:
+      com.getarcaneapp.arcane.icon: https://raw.githubusercontent.com/BrowserBox/portainer-templates/main/browserbox.png
+    volumes:
+      - home:/home/bbuser
+      - certs:/run/browserbox-certs:ro
+
+volumes:
+  home:
+  certs:
