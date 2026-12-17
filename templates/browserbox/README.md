@@ -20,8 +20,13 @@ the maker of BrowserBox.
    (replace the path with your projects folder):
 
    ```bash
-   curl -fsSLo /path/to/arcane/projects/browserbox/chrome-seccomp.json https://browserbox.io/docker/chrome-seccomp.json
+   cd /path/to/arcane/projects/browserbox
+   curl -fsSLo chrome-seccomp.json https://browserbox.io/docker/chrome-seccomp.json
+   echo "72b6415cebb9697cef41f6109023be50eb37d3226ae6a97bda057f85239413f8  chrome-seccomp.json" | sha256sum -c -
    ```
+
+   The last line must print `chrome-seccomp.json: OK`. If it does not, the file is not the one this
+   template was tested with, so do not start the project with it.
 
 3. Start the project and read the login link from the `browserbox` service logs, or from
    `/home/bbuser` in the `home` volume. Open it in your browser.
