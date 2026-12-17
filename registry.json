@@ -4,7 +4,7 @@
   "description": "Community Docker Compose Templates for Arcane",
   "author": "getarcaneapp",
   "url": "https://github.com/getarcaneapp/templates",
-  "version": "1.38.0",
+  "version": "1.39.0",
   "templates": [
     {
       "id": "actual",
@@ -187,6 +187,19 @@
       "icon_url": "https://cdn.jsdelivr.net/gh/selfhst/icons@main/svg/bookstack.svg",
       "content_hash": "e3ff6d2019cc6d2533459537ac7a73b261705b86bbeb3adf813d5d37f138fee3",
       "tags": ["wiki"]
+    },
+    {
+      "id": "browserbox",
+      "name": "BrowserBox",
+      "description": "Remote browser isolation you host yourself. Commercial software: needs a licence key.",
+      "version": "1.0.0",
+      "author": "DOSAYGO",
+      "compose_url": "https://registry.getarcane.app/templates/browserbox/compose.yaml",
+      "env_url": "https://registry.getarcane.app/templates/browserbox/.env.example",
+      "documentation_url": "https://github.com/getarcaneapp/templates/tree/main/templates/browserbox",
+      "icon_url": "https://raw.githubusercontent.com/BrowserBox/portainer-templates/main/browserbox.png",
+      "content_hash": "6823631979e61801e46d5e1288a40207a641c1f4c5b9d2089a4ab05900386423",
+      "tags": ["privacy", "security"]
     },
     {
       "id": "bytestash",
