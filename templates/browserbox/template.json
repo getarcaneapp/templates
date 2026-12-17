@@ -1,0 +1,7 @@
+{
+  "name": "BrowserBox",
+  "description": "Remote browser isolation you host yourself. Commercial software: needs a licence key.",
+  "author": "DOSAYGO",
+  "icon_url": "https://raw.githubusercontent.com/BrowserBox/portainer-templates/main/browserbox.png",
+  "tags": ["privacy", "security"]
+}

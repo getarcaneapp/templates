@@ -32,6 +32,10 @@ export const PINNED_IMAGES: ImageException[] = [
   },
   { pattern: "ghcr.io/recyclarr/recyclarr", reason: "upstream does not publish a `latest` tag" },
   { pattern: "ghcr.io/nikkurkov/sitewatcher", reason: "upstream publishes only commit SHA tags" },
+  {
+    pattern: "ghcr.io/browserbox/browserbox",
+    reason: "licensed software; the version is pinned so a licence key stays matched to the build it was issued for",
+  },
 ];
 
 const DOCKER_HUB_PREFIX =
