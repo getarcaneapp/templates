@@ -1,7 +1,7 @@
 # BrowserBox
 
 BrowserBox runs a web browser on your server and streams it to yours. This template runs the official
-image, pinned by digest (21.1.7).
+image, pinned by digest (21.1.9).
 
 **BrowserBox is commercial software and will not start without a licence key.** Get a paid key or a
 7-day evaluation at https://browserbox.io/go/arcane?to=evaluate. The template is published by DOSAYGO,
