@@ -1,0 +1,7 @@
+{
+  "name": "GeoMetrikks",
+  "description": "Live map, searchable logs and traffic analytics from reverse proxy access logs.",
+  "author": "GilbN",
+  "icon_url": "https://raw.githubusercontent.com/GilbN/geometrikks/main/resources/static/pwa-512x512.png",
+  "tags": ["analytics", "logging", "security"]
+}
