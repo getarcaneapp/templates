@@ -18,6 +18,7 @@ const STATEFUL = "major upgrades change the on-disk data format";
 export const PINNED_IMAGES: ImageException[] = [
   { pattern: "postgres", reason: STATEFUL },
   { pattern: "pgvector/pgvector", reason: STATEFUL },
+  { pattern: "timescale/timescaledb-ha", reason: STATEFUL },
   { pattern: "ghcr.io/immich-app/postgres", reason: STATEFUL },
   { pattern: "mariadb", reason: STATEFUL },
   { pattern: "mysql", reason: STATEFUL },
