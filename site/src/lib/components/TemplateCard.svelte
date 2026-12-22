@@ -12,8 +12,10 @@
 <a
   href="/templates/{template.id}/"
   style:animation-delay={navigationState.animateCards ? `${Math.min(index, 12) * 30}ms` : undefined}
-  class:animate-fade-in-up={navigationState.animateCards}
-  class="group relative flex h-full flex-col gap-3 overflow-hidden rounded-xl border border-border bg-background p-5 transition-all duration-300 hover:border-primary/30 hover:bg-linear-to-b hover:from-primary/2 hover:to-transparent hover:shadow-sm hover:shadow-primary/5"
+  class={[
+    "group relative flex h-full flex-col gap-3 overflow-hidden rounded-xl border border-border bg-background p-5 transition-all duration-300 hover:border-primary/30 hover:bg-linear-to-b hover:from-primary/2 hover:to-transparent hover:shadow-sm hover:shadow-primary/5",
+    navigationState.animateCards && "animate-fade-in-up",
+  ]}
 >
   <div
     class="absolute inset-x-0 top-0 h-0.5 scale-x-0 bg-linear-to-r from-transparent via-primary/40 to-transparent transition-transform duration-300 group-hover:scale-x-100"
