@@ -36,8 +36,10 @@
         class="text-primary hover:underline"
         href="https://github.com/getarcaneapp/templates"
         target="_blank"
-        rel="noopener">GitHub repository</a
-      >. On every merge to <code class="font-mono text-foreground">main</code>, CI generates
+        rel="noopener"
+      >
+        GitHub repository
+      </a>. On every merge to <code class="font-mono text-foreground">main</code>, CI generates
       <a class="text-primary hover:underline" href="/registry.json">registry.json</a>, which is
       currently at
       <span class="font-mono text-foreground">v{data.registryVersion}</span> with {data.templateCount}
@@ -50,9 +52,9 @@
     <ol class="mt-3 list-decimal space-y-2 pl-5 text-sm text-muted-foreground">
       <li>Open <strong class="text-foreground">Settings → Templates</strong> in Arcane.</li>
       <li>
-        Add <code class="font-mono text-foreground"
-          >https://registry.getarcane.app/registry.json</code
-        > as a registry.
+        Add <code class="font-mono text-foreground">
+          https://registry.getarcane.app/registry.json
+        </code> as a registry.
       </li>
       <li>Pick a template, fill in its environment values, and deploy.</li>
     </ol>
@@ -81,8 +83,9 @@
         <div class="rounded-xl border border-border bg-background p-4 text-sm">
           <span
             class="rounded-md border border-primary/30 bg-primary/10 px-1.5 py-0.5 font-mono text-[11px] text-primary"
-            >{rule.bump}</span
           >
+            {rule.bump}
+          </span>
           <h3 class="mt-2 font-medium">{rule.title}</h3>
           <p class="mt-1 text-muted-foreground">{rule.body}</p>
         </div>
@@ -101,8 +104,10 @@ vp run lint:templates my-app  # check it, add --fix for automatic fixes</pre>
         class="text-primary hover:underline"
         href="https://github.com/getarcaneapp/templates/blob/main/CONTRIBUTING.md"
         target="_blank"
-        rel="noopener">CONTRIBUTING.md</a
-      > for the full checklist.
+        rel="noopener"
+      >
+        CONTRIBUTING.md
+      </a> for the full checklist.
     </p>
   </section>
 
@@ -115,9 +120,12 @@ vp run lint:templates my-app  # check it, add --fix for automatic fixes</pre>
           {#each data.tags as { tag, description, count } (tag)}
             <tr class="border-b border-border last:border-0">
               <td class="px-4 py-2 font-mono">
-                <a href="/?tag={encodeURIComponent(tag)}" class="text-foreground hover:text-primary"
-                  >{tag}</a
+                <a
+                  href="/?tag={encodeURIComponent(tag)}"
+                  class="text-foreground hover:text-primary"
                 >
+                  {tag}
+                </a>
               </td>
               <td class="px-4 py-2 text-muted-foreground">{description}</td>
               <td class="px-4 py-2 text-right font-mono text-muted-foreground">{count}</td>

@@ -71,8 +71,9 @@
         <a
           href="/?tag={encodeURIComponent(tag)}"
           class="inline-flex w-fit items-center rounded-md border border-border px-2 py-0.5 font-medium text-muted-foreground transition-colors hover:border-primary/30 hover:text-primary"
-          >{tag}</a
         >
+          {tag}
+        </a>
       {/each}
       <span class="ml-1 text-muted-foreground">by {template.author}</span>
     </div>
@@ -103,8 +104,10 @@
             href={current.label}
             class="hidden items-center rounded-lg border border-border px-3 py-1.5 text-xs text-muted-foreground hover:text-foreground sm:inline-flex"
             target="_blank"
-            rel="noopener">Raw</a
+            rel="noopener"
           >
+            Raw
+          </a>
           <CopyButton text={current.raw} />
         </div>
       </div>

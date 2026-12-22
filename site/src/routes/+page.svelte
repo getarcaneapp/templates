@@ -90,8 +90,9 @@
   >
     <span
       class="rounded-md bg-primary/10 px-2 py-0.5 font-mono text-[11px] font-semibold text-primary"
-      >URL</span
     >
+      URL
+    </span>
     <input
       readonly
       value={registryUrl}

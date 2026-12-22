@@ -26,15 +26,19 @@
           href={link.href}
           class="rounded-md px-3 py-1.5 transition {isActive(link.href)
             ? 'bg-accent text-foreground'
-            : 'text-muted-foreground hover:text-foreground'}">{link.label}</a
+            : 'text-muted-foreground hover:text-foreground'}"
         >
+          {link.label}
+        </a>
       {/each}
     </div>
     <a
       href="https://github.com/getarcaneapp/templates"
       class="ml-auto text-sm text-muted-foreground transition hover:text-foreground"
       target="_blank"
-      rel="noopener">GitHub</a
+      rel="noopener"
     >
+      GitHub
+    </a>
   </nav>
 </header>

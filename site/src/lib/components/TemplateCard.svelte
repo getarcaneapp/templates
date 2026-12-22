@@ -42,8 +42,9 @@
     {#each template.tags as tag (tag)}
       <span
         class="inline-flex w-fit items-center rounded-md border border-border px-2 py-0.5 text-xs font-medium text-muted-foreground"
-        >{tag}</span
       >
+        {tag}
+      </span>
     {/each}
   </div>
 </a>

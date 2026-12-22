@@ -41,12 +41,16 @@
     class="text-foreground hover:text-primary"
     href="https://getarcane.app"
     target="_blank"
-    rel="noopener">Arcane</a
-  >.
+    rel="noopener"
+  >
+    Arcane
+  </a>.
   <a
     class="ml-2 text-foreground hover:text-primary"
     href="https://github.com/getarcaneapp/templates/blob/main/CONTRIBUTING.md"
     target="_blank"
-    rel="noopener">Contribute a template</a
+    rel="noopener"
   >
+    Contribute a template
+  </a>
 </footer>
