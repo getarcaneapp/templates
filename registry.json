@@ -4,7 +4,7 @@
   "description": "Community Docker Compose Templates for Arcane",
   "author": "getarcaneapp",
   "url": "https://github.com/getarcaneapp/templates",
-  "version": "1.39.3",
+  "version": "1.40.0",
   "templates": [
     {
       "id": "actual",
@@ -473,6 +473,19 @@
       "icon_url": "https://cdn.jsdelivr.net/gh/selfhst/icons@main/svg/gatus.svg",
       "content_hash": "0589f5a62afd3d55cc189acc57047d8a092881c44ca701f47de3dff1f77ba485",
       "tags": ["monitoring"]
+    },
+    {
+      "id": "geometrikks",
+      "name": "GeoMetrikks",
+      "description": "Live map, searchable logs and traffic analytics from reverse proxy access logs.",
+      "version": "1.0.0",
+      "author": "GilbN",
+      "compose_url": "https://registry.getarcane.app/templates/geometrikks/compose.yaml",
+      "env_url": "https://registry.getarcane.app/templates/geometrikks/.env.example",
+      "documentation_url": "https://github.com/getarcaneapp/templates/tree/main/templates/geometrikks",
+      "icon_url": "https://raw.githubusercontent.com/GilbN/geometrikks/main/resources/static/pwa-512x512.png",
+      "content_hash": "ed528ed27045faef82dd0dcd645ec80297eebae67e3ff6f9ed1864d0ec1a2a2c",
+      "tags": ["analytics", "logging", "security"]
     },
     {
       "id": "gitea",
