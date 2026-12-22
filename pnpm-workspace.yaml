@@ -15,11 +15,11 @@ allowBuilds:
   workerd: true
 
 catalog:
-  vite: npm:@voidzero-dev/vite-plus-core@8.4.4000
-  vite-plus: 1.11.0
+  vite: npm:@voidzero-dev/vite-plus-core@8.4.4001
+  vite-plus: 1.11.1
   ws: ">=8.23.0"
   undici: ">=8.14.1"
-  tsrs: 7.1.0-rc.5
+  tsrs: 7.1.0
 
 overrides:
   "fast-uri": ">=3.1.5"

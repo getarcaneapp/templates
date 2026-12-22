@@ -29,7 +29,7 @@
     "tsrs": "catalog:",
     "vite": "catalog:",
     "vite-plus": "catalog:",
-    "wrangler": "^4.175.0",
+    "wrangler": "^4.176.0",
     "yaml": "^2.9.1"
   },
   "engines": {
