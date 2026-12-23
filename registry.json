@@ -4,7 +4,7 @@
   "description": "Community Docker Compose Templates for Arcane",
   "author": "getarcaneapp",
   "url": "https://github.com/getarcaneapp/templates",
-  "version": "1.40.0",
+  "version": "1.40.1",
   "templates": [
     {
       "id": "actual",
@@ -192,13 +192,13 @@
       "id": "browserbox",
       "name": "BrowserBox",
       "description": "Remote browser isolation you host yourself. Commercial software: needs a licence key. Add chrome-seccomp.json before the first start; see the template README.",
-      "version": "1.0.3",
+      "version": "1.0.4",
       "author": "DOSAYGO",
       "compose_url": "https://registry.getarcane.app/templates/browserbox/compose.yaml",
       "env_url": "https://registry.getarcane.app/templates/browserbox/.env.example",
       "documentation_url": "https://github.com/getarcaneapp/templates/tree/main/templates/browserbox",
       "icon_url": "https://raw.githubusercontent.com/BrowserBox/portainer-templates/main/browserbox.png",
-      "content_hash": "24758ea6b351dbc47392cc32b97576f0748e133b779ad2f183512d6a6f620f91",
+      "content_hash": "2c27df1a4cf22abfde42c8c10deb7a8b7290bbcaa06eed6b8998041f3df95cf0",
       "tags": ["privacy", "security"]
     },
     {
