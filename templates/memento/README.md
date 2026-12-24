@@ -10,7 +10,7 @@
 
 There is no password to fill in: the first start writes random ones in the `secrets` volume and keeps them. Back up this volume with `database` and `uploads`, because the keys you save in Memento are encrypted with it.
 
-Set `MEMENTO_URL` (for example `https://notes.example.com`) if you use a domain name.
+Set `MEMENTO_URL` (for example `https://notes.example.com`) if you use a domain name, and before you turn on e-mails: the links in e-mails use this address only, never the one sent by the visitor.
 
 ## AI and MCP
 
