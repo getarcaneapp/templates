@@ -1,0 +1,109 @@
+x-arcane:
+  icon: https://raw.githubusercontent.com/serameza/memento/main/docs/logo.png
+  urls:
+    - https://memento-note.com/
+    - https://github.com/serameza/memento
+
+services:
+  # Creates the passwords the first time, then starts the database. Only Memento can read them.
+  postgres:
+    image: pgvector/pgvector:pg16
+    restart: unless-stopped
+    entrypoint: ['/bin/sh', '-c']
+    command:
+      - |
+        cd /secrets
+        umask 077
+        [ -s database ] || od -An -N32 -tx1 /dev/urandom | tr -d ' \n' > database
+        [ -s session ] || od -An -N32 -tx1 /dev/urandom | tr -d ' \n' > session
+        [ -s encryption ] || od -An -N32 -tx1 /dev/urandom | tr -d ' \n' > encryption
+        [ -s tasks ] || od -An -N32 -tx1 /dev/urandom | tr -d ' \n' > tasks
+        chown 1001:1001 database session encryption tasks /data/uploads /data/backups
+        chmod 400 database session encryption tasks
+        umask 022
+        exec docker-entrypoint.sh postgres
+    environment:
+      POSTGRES_USER: memento
+      POSTGRES_DB: memento
+      POSTGRES_PASSWORD_FILE: /secrets/database
+    volumes:
+      - secrets:/secrets
+      - database:/var/lib/postgresql/data
+      - uploads:/data/uploads
+      - backups:/data/backups
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U memento -h 127.0.0.1']
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    labels:
+      com.getarcaneapp.arcane.icon: https://cdn.jsdelivr.net/gh/selfhst/icons@main/svg/postgresql.svg
+
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    command: ['redis-server', '--appendonly', 'yes']
+    volumes:
+      - redis:/data
+    labels:
+      com.getarcaneapp.arcane.icon: https://cdn.jsdelivr.net/gh/selfhst/icons@main/svg/redis.svg
+
+  app:
+    image: ghcr.io/serameza/memento:latest
+    restart: unless-stopped
+    entrypoint: ['/bin/sh', '-c']
+    command:
+      - |
+        export DATABASE_URL=postgresql://memento:`cat /secrets/database`@postgres:5432/memento
+        export NEXTAUTH_SECRET=`cat /secrets/session`
+        export MASTER_ENCRYPTION_KEY=`cat /secrets/encryption`
+        export CRON_SECRET=`cat /secrets/tasks`
+        exec ./docker-entrypoint.sh
+    environment:
+      # Address people type in their browser, for the links in e-mails and published pages.
+      # Example: https://notes.example.com
+      NEXTAUTH_URL: ${MEMENTO_URL:-}
+      REDIS_URL: redis://redis:6379
+      MCP_INTERNAL_URL: http://mcp:3001
+      MCP_SERVER_MODE: sse
+    ports:
+      - '${APP_PORT:-3000}:3000'
+    volumes:
+      - secrets:/secrets:ro
+      - uploads:/app/data/uploads
+      - backups:/app/data/backups
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_started
+    labels:
+      com.getarcaneapp.arcane.icon: https://raw.githubusercontent.com/serameza/memento/main/docs/logo.png
+
+  # Lets Claude, Cursor and other assistants work with your notes, at <your address>/mcp.
+  mcp:
+    image: ghcr.io/serameza/memento-mcp:latest
+    restart: unless-stopped
+    entrypoint: ['/bin/sh', '-c']
+    command:
+      - |
+        export DATABASE_URL=postgresql://memento:`cat /secrets/database`@postgres:5432/memento
+        exec /app/start.sh
+    environment:
+      APP_BASE_URL: http://app:3000
+      MCP_MODE: sse
+      MCP_REQUIRE_AUTH: 'true'
+    volumes:
+      - secrets:/secrets:ro
+    depends_on:
+      postgres:
+        condition: service_healthy
+    labels:
+      com.getarcaneapp.arcane.icon: https://raw.githubusercontent.com/serameza/memento/main/docs/logo.png
+
+volumes:
+  secrets:
+  database:
+  redis:
+  uploads:
+  backups:

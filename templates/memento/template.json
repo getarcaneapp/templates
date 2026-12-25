@@ -1,0 +1,11 @@
+{
+  "name": "Memento",
+  "description": "Note-taking app with tasks, a journal, search by meaning and optional AI.",
+  "author": "serameza",
+  "icon_url": "https://raw.githubusercontent.com/serameza/memento/main/docs/logo.png",
+  "tags": [
+    "notes",
+    "tasks",
+    "ai"
+  ]
+}
