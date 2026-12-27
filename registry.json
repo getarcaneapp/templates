@@ -4,7 +4,7 @@
   "description": "Community Docker Compose Templates for Arcane",
   "author": "getarcaneapp",
   "url": "https://github.com/getarcaneapp/templates",
-  "version": "1.41.0",
+  "version": "1.42.0",
   "templates": [
     {
       "id": "actual",
@@ -1084,6 +1084,19 @@
       "icon_url": "https://raw.githubusercontent.com/selfhst/icons/main/svg/nzbget.svg",
       "content_hash": "a48ea4ece2fd66852d241fec171d6502cde5ac8f505ce60deeb90d7f1131afc2",
       "tags": ["media", "downloads"]
+    },
+    {
+      "id": "olivares-ai",
+      "name": "Olivares AI",
+      "description": "Runs coding tools such as Claude Code, Codex and OpenCode on your server, in sessions you open from a browser. Add olivares-sessions.json before the first start; see the template README.",
+      "version": "1.0.0",
+      "author": "Olivares AI",
+      "compose_url": "https://registry.getarcane.app/templates/olivares-ai/compose.yaml",
+      "env_url": "https://registry.getarcane.app/templates/olivares-ai/.env.example",
+      "documentation_url": "https://github.com/getarcaneapp/templates/tree/main/templates/olivares-ai",
+      "icon_url": "https://raw.githubusercontent.com/olivaresai/olivares/main/.github/assets/olivares-icon-badge.svg",
+      "content_hash": "2e724a12e0f130148706ed05ea18a46f42c0e01d8439c9c54066325ecbd93672",
+      "tags": ["ai", "development"]
     },
     {
       "id": "omnitools",
