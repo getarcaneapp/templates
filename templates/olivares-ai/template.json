@@ -1,0 +1,7 @@
+{
+  "name": "Olivares AI",
+  "description": "Runs coding tools such as Claude Code, Codex and OpenCode on your server, in sessions you open from a browser. Add olivares-sessions.json before the first start; see the template README.",
+  "author": "Olivares AI",
+  "icon_url": "https://raw.githubusercontent.com/olivaresai/olivares/main/.github/assets/olivares-icon-badge.svg",
+  "tags": ["ai", "development"]
+}
