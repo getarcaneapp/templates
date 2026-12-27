@@ -4,7 +4,7 @@
   "description": "Community Docker Compose Templates for Arcane",
   "author": "getarcaneapp",
   "url": "https://github.com/getarcaneapp/templates",
-  "version": "1.40.1",
+  "version": "1.41.0",
   "templates": [
     {
       "id": "actual",
@@ -876,6 +876,19 @@
       "icon_url": "https://cdn.jsdelivr.net/gh/selfhst/icons@main/svg/mealie.svg",
       "content_hash": "e9b4a8266749a4aaea6b56871189de6652320232ab20edf7fad65ba8c6ffbe3c",
       "tags": ["household"]
+    },
+    {
+      "id": "memento",
+      "name": "Memento",
+      "description": "Note-taking app with tasks, a journal, search by meaning and optional AI.",
+      "version": "1.0.0",
+      "author": "serameza",
+      "compose_url": "https://registry.getarcane.app/templates/memento/compose.yaml",
+      "env_url": "https://registry.getarcane.app/templates/memento/.env.example",
+      "documentation_url": "https://github.com/getarcaneapp/templates/tree/main/templates/memento",
+      "icon_url": "https://raw.githubusercontent.com/serameza/memento/main/docs/logo.png",
+      "content_hash": "0ff9e7e0c28bed416ab713871be5ce58da28a70dced5d385017706be5e64234a",
+      "tags": ["notes", "tasks", "ai"]
     },
     {
       "id": "memos",
