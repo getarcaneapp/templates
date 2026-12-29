@@ -4,7 +4,7 @@
   "description": "Community Docker Compose Templates for Arcane",
   "author": "getarcaneapp",
   "url": "https://github.com/getarcaneapp/templates",
-  "version": "1.42.0",
+  "version": "1.43.0",
   "templates": [
     {
       "id": "actual",
@@ -915,6 +915,19 @@
       "icon_url": "https://cdn.jsdelivr.net/gh/selfhst/icons@main/svg/metube.svg",
       "content_hash": "9d996caa44942e7d3163a307d2b7f60fd1a744c2415a18780bbd16eb91a6930c",
       "tags": ["video"]
+    },
+    {
+      "id": "mijascope",
+      "name": "MijaScope",
+      "description": "Light alternative to Metabase: dashboards from MySQL, MariaDB, PostgreSQL and SQLite.",
+      "version": "1.0.0",
+      "author": "XJOC",
+      "compose_url": "https://registry.getarcane.app/templates/mijascope/compose.yaml",
+      "env_url": "https://registry.getarcane.app/templates/mijascope/.env.example",
+      "documentation_url": "https://github.com/getarcaneapp/templates/tree/main/templates/mijascope",
+      "icon_url": "https://cdn.jsdelivr.net/gh/XJOC/mijhar@main/frontend/public/favicon.svg",
+      "content_hash": "b0846a703175c92a2f21597057dcc4c1ebb909dbed59981fdfd3b522f18ad3d7",
+      "tags": ["database", "analytics", "productivity"]
     },
     {
       "id": "minecraft",
