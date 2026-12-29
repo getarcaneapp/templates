@@ -1,0 +1,7 @@
+{
+  "name": "MijaScope",
+  "description": "Light alternative to Metabase: dashboards from MySQL, MariaDB, PostgreSQL and SQLite.",
+  "author": "XJOC",
+  "icon_url": "https://cdn.jsdelivr.net/gh/XJOC/mijhar@main/frontend/public/favicon.svg",
+  "tags": ["database", "analytics", "productivity"]
+}
