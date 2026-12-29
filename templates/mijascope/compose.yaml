@@ -1,0 +1,26 @@
+x-arcane:
+  icon: https://cdn.jsdelivr.net/gh/XJOC/mijhar@main/frontend/public/favicon.svg
+  urls:
+    - https://mijascope.pages.dev
+    - https://github.com/XJOC/mijhar
+
+services:
+  mijascope:
+    image: ghcr.io/xjoc/mijhar:latest
+    restart: unless-stopped
+    ports:
+      - "${APP_PORT:-8080}:8080"
+    environment:
+      # Leave it empty on a home network. With a domain name or HTTPS, set the
+      # exact address people open, such as https://bi.example.com
+      PUBLIC_URL: ${PUBLIC_URL:-}
+    # Reaches a database on this server as host.docker.internal
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    volumes:
+      - data:/var/lib/mijhar
+    labels:
+      com.getarcaneapp.arcane.icon: https://cdn.jsdelivr.net/gh/XJOC/mijhar@main/frontend/public/favicon.svg
+
+volumes:
+  data:
