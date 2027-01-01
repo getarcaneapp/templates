@@ -1,0 +1,7 @@
+{
+  "name": "LibreDB Studio",
+  "description": "SQL IDE in the browser for PostgreSQL, MySQL, SQLite, SQL Server, MongoDB, Redis, ClickHouse and more.",
+  "author": "LibreDB",
+  "icon_url": "https://cdn.jsdelivr.net/gh/selfhst/icons@main/svg/libredb-studio.svg",
+  "tags": ["database", "development"]
+}

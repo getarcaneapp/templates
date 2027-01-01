@@ -1,0 +1,24 @@
+x-arcane:
+  icon: https://cdn.jsdelivr.net/gh/selfhst/icons@main/svg/libredb-studio.svg
+  urls:
+    - https://github.com/libredb/libredb-studio
+
+services:
+  libredb-studio:
+    image: ghcr.io/libredb/libredb-studio:latest
+    restart: unless-stopped
+    mem_limit: ${MEMORY_LIMIT:-1g}
+    ports:
+      - "${BIND_ADDRESS:-127.0.0.1}:${APP_PORT:-3000}:3000"
+    environment:
+      ADMIN_EMAIL: ${ADMIN_EMAIL:-admin@libredb.org}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-}
+      AUTH_COOKIE_SECURE: ${AUTH_COOKIE_SECURE:-}
+      STORAGE_PROVIDER: sqlite
+    volumes:
+      - libredb-studio-data:/app/data
+    labels:
+      com.getarcaneapp.arcane.icon: https://cdn.jsdelivr.net/gh/selfhst/icons@main/svg/libredb-studio.svg
+
+volumes:
+  libredb-studio-data:
