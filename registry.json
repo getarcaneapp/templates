@@ -4,7 +4,7 @@
   "description": "Community Docker Compose Templates for Arcane",
   "author": "getarcaneapp",
   "url": "https://github.com/getarcaneapp/templates",
-  "version": "1.43.0",
+  "version": "1.44.0",
   "templates": [
     {
       "id": "actual",
@@ -759,6 +759,19 @@
       "icon_url": "https://cdn.jsdelivr.net/gh/selfhst/icons@main/svg/languagetool.svg",
       "content_hash": "0076cd6bb8709d7360cd9a6f7fa42254ba4e5c82b6ee263247c884e69a69bbf7",
       "tags": ["tools"]
+    },
+    {
+      "id": "libredb-studio",
+      "name": "LibreDB Studio",
+      "description": "SQL IDE in the browser for PostgreSQL, MySQL, SQLite, SQL Server, MongoDB, Redis, ClickHouse and more.",
+      "version": "1.0.0",
+      "author": "LibreDB",
+      "compose_url": "https://registry.getarcane.app/templates/libredb-studio/compose.yaml",
+      "env_url": "https://registry.getarcane.app/templates/libredb-studio/.env.example",
+      "documentation_url": "https://github.com/getarcaneapp/templates/tree/main/templates/libredb-studio",
+      "icon_url": "https://cdn.jsdelivr.net/gh/selfhst/icons@main/svg/libredb-studio.svg",
+      "content_hash": "de5139a2501266d9ab9f01510a62e11e390132d94da95de1958517d87b0b6945",
+      "tags": ["database", "development"]
     },
     {
       "id": "lidarr",
